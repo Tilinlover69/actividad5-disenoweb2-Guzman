@@ -1,4 +1,4 @@
-# Actividad 5 — Diseño Web II: Chat con IA local usando Ollama
+# Actividad 5 — Diseño Web II
 
 Interfaz de chat hecha con HTML, CSS y JavaScript que se comunica con un modelo de IA local a través de la API de Ollama. No usa servicios en la nube.
 
