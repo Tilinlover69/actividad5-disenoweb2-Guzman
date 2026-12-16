@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat con tu IA — Ollama local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <h1>Chat con tu IA</h1>
+    <span id="status-pill" class="status-pill">conectando…</span>
+  </header>
+
+  <div class="toolbar">
+    <select id="model-select"><option value="">buscando…</option></select>
+    <button id="refresh-models" class="chip-btn" type="button">↻ Actualizar</button>
+    <button id="new-chat" class="chip-btn" type="button">+ Nuevo chat</button>
+  </div>
+
+  <details class="system-prompt">
+    <summary>⚙️ Instrucción del sistema</summary>
+    <textarea id="system-prompt" rows="2" placeholder="Opcional — p. ej. «Responde siempre en español, de forma breve.»"></textarea>
+  </details>
+
+  <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+  <div class="input-row">
+    <textarea id="chat-input" rows="1" placeholder="Escribe algo… (Enter envía, Shift+Enter hace un salto de línea)"></textarea>
+    <button id="chat-send" class="send-btn" type="button">Enviar</button>
+  </div>
+
+  <p class="footer-note">
+    Necesita <strong>Ollama</strong> activo en este equipo (<code>ollama serve</code>), escuchando en <code>localhost:11434</code>.
+  </p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
