@@ -4,7 +4,7 @@ Interfaz de chat hecha con HTML, CSS y JavaScript que se comunica con un modelo 
 
 ## 1. Proyecto base
 
-No usé un proyecto base de los propuestos: construí la interfaz de chat desde cero, como se pidió en clase (un chat que se comunica con Ollama por la API).
+No usé un proyecto base de los propuestos: construí la interfaz de chat desde cero (un chat que se comunica con Ollama por la API).
 
 Archivos del proyecto:
 
@@ -66,7 +66,7 @@ Estados que se manejan:
 
 ## 5. Modificaciones visuales y de usabilidad
 
-- Diseño propio con fondo crema, bordes negros gruesos y sombras sólidas, con la tipografía Space Grotesk.
+- Diseño propio con fondo oscuro claro, bordes negros gruesos y sombras sólidas, con la tipografía Space Grotesk.
 - Burbujas distintas para el usuario (azul) y para la IA (blanca), con avatares.
 - Diseño adaptable a pantallas pequeñas.
 
@@ -79,18 +79,8 @@ Mejoras de usabilidad relacionadas con la IA:
 - Campo de "Instrucción del sistema" para definir cómo debe responder el modelo.
 - Enter envía el mensaje y Shift+Enter hace un salto de línea.
 
-## 6. Dificultades encontradas y cómo las resolví
 
-- **Ollama no respondía:** el servicio estaba activo pero no contestaba en `localhost:11434`. Tenía una IP fija en la variable `OLLAMA_HOST` y por eso solo escuchaba en esa dirección. La cambié a `0.0.0.0:11434`.
-- **No aparecía el modelo qwen2.5:** los modelos se guardan por computadora y no viajan con el proyecto. Hay que hacer `ollama pull` en cada equipo.
-- **Usarlo desde otro dispositivo:** `localhost` en otro dispositivo es el propio dispositivo, así que cada equipo necesita tener Ollama activo y con su modelo descargado. El proyecto incluye además un `nginx.conf` con un proxy `/ollama` hacia Ollama, por si se quiere publicar la página en la red con Docker; el script actual llama directo a `localhost:11434`, como pide la actividad.
-- **Error 404 en el proxy:** había un contenedor viejo de Docker corriendo con una configuración anterior. Lo solucioné con `docker compose down` y volviendo a levantarlo desde la carpeta del proyecto.
-- **Páginas abiertas como archivo:** el navegador bloquea las peticiones a Ollama a menos que se configure `OLLAMA_ORIGINS`.
-
-## 7. Relación con el ODS 8: Trabajo decente y crecimiento económico
+## 6. Relación con el ODS 8: Trabajo decente y crecimiento económico
 
 Usar un modelo de lenguaje local con Ollama permite integrar inteligencia artificial en una aplicación web sin pagar por servicios en la nube, lo que reduce costos y hace más accesible esta tecnología para proyectos pequeños y emprendimientos. Además, practicar la integración de modelos de lenguaje en aplicaciones web desarrolla una competencia cada vez más demandada en el mercado laboral tecnológico, y eso mejora la empleabilidad y aporta a un crecimiento económico más inclusivo.
 
-## Evidencia
-
-Las capturas de una consulta real respondida por el modelo están en la carpeta `capturas/`.
